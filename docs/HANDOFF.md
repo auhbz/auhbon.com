@@ -1,5 +1,49 @@
 # auhbon.com: handoff and project memory
 
+## Current cross-device checkpoint — November 18, 2026
+
+This checkpoint supersedes historical status below. Git carries committed project state between devices; this document carries context. Local chats, installed dependencies, credentials, ignored logs, and running processes do not travel with Git.
+
+### Verified repository state
+
+- Branch: `next`; HEAD: `4b75f66bab1e899dfc08ba280db8f5106cc370ce`.
+- Remote: `https://github.com/auhbz/auhbon.com.git`. After fetching on November 18, local HEAD and origin/next matched; the working tree was clean before this documentation update.
+- Public origin/main: `ded7554445f509706fb043011e2295b6db67313a`. Selective MP6 release 2.1.0 is merged through PR #187. Preview/draft work remains committed on next; next and main intentionally differ.
+- No open MP6 PR. Open PRs #1, #2, #4, #5, #6, and #186 are dependency updates and require separate review; none were changed for portability.
+- This portability change contains only AGENTS.md and docs/HANDOFF.md. No application changes, merges, or dependency updates are included. The user approved committing these two files and pushing to next on November 18. This documentation commit carries the checkpoint; verify its hash with Git on each device.
+- Registry: https://chatgpt.com/space/page_d2db8512d96c8191bcd4f54ca8e49445 (read during this session). It is a directory of handoffs, not an automatic synchronization service. Update its pointer after this checkpoint is published.
+
+### Decisions and outstanding work
+
+- Keep held MP6 experiments off main. Preserve originals and work-in-progress; do not apply unapproved career copy. Maintenance and the job hunt take priority over large new features.
+- User review inventory: https://preview.auhbon.com/dev/review. Environment comparison: https://preview.auhbon.com/dev/environments. Experiments: https://preview.auhbon.com/dev/draft. Read src/content/review.ts for individual decisions rather than treating historical MP5 lists as new work.
+- Known engineering gap: mobile Cookie rapid-tap performance under 4x CPU throttling measured p95 198 ms against a 100 ms target. Functional interactions passed. The attempted mask simplification was reverted; do not treat it as fixed.
+- Pending review includes Gravity Drop, continuous Car, Toybox locked slots, secrets/spoilers, Nature glimmers, draft Knucklebones, Monkey frenzy/gorilla pile, and celebrations. Toy selection, glimmer spending, and celebration ordering still need decisions.
+- Copy decisions remain separate: OffTop stack, Groomer bullet, resume rebuild/date dashes, and tutoring portfolio link. Do not infer approval from this handoff.
+
+### Verification and blockers
+
+- This session inspected Git state, fetched the remote, and checked PR status. It changes documentation only; application suites were not rerun for portability.
+- Historical November 13 QA records show passing core, fun2, effects, themes, wild, draft, interactive, audit, and scaling checks, plus prior check/build passes. These are historical results across MP6 revisions, not a fresh certification of this HEAD. Ignored qa/.logs files are local evidence and will not appear on the Mac.
+- Latest recorded mobile suite has the Cookie performance failure above. Full Mac setup, authentication, build, browser QA, and a round trip between devices remain UNVERIFIED.
+- QA uses qa/browser.mjs with headless Chromium and rejects enabled PWDEBUG. Keep tests in the background, run suites sequentially, and do not launch visible Chrome windows.
+- No engineering blocker to preparing this handoff. Publishing requires the user's requested push approval. The Mac needs its own GitHub authentication and dependencies; never copy credentials into the repository.
+
+### Resume on the MacBook
+
+1. Install Git, Node.js >=20.9, and Python 3. Authenticate GitHub on the Mac using its own credential store. Clone with `git clone --branch next https://github.com/auhbz/auhbon.com.git`, then enter the checkout. For an existing checkout, inspect `git status` first; fetch and use `git pull --ff-only origin next` only on a clean next branch. Stop and reconcile local changes or divergence without discarding them.
+2. Open the checkout in the new session. Read AGENTS.md and this checkpoint, then README.md, src/content/review.ts, and the relevant historical sections. Verify branch, HEAD, remote, and status against the published handoff commit. Do not assume the desktop chat is available.
+3. Install separately on this device: `npm ci`, `npm ci --prefix qa`, and `(cd qa && npx playwright install --only-shell chromium)`. Do not copy node_modules, .next, .env files, or .vercel from Windows. The fixture build needs no GitHub token.
+4. Run `npm run check`. In one terminal, run `python3 -m http.server 8787 --bind 127.0.0.1 --directory qa/fixture`. In another, run `NEXT_PUBLIC_WORKBENCH=on GITHUB_API_URL=http://127.0.0.1:8787 npm run build`, followed by `GITHUB_API_URL=http://127.0.0.1:8787 npm start -- --hostname 127.0.0.1 --port 3100`. Do not rebuild while testing that server.
+5. Create the ignored screenshot directory with `mkdir -p qa/.shots`, then run a targeted background suite, for example `BASE=http://127.0.0.1:3100/ node qa/mobile.mjs qa/.shots`. Record actual results and revision here; the existing Cookie performance issue may still fail. Stop only processes started for this session.
+6. To test the handoff round trip, make a small agreed documentation update on the Mac, review and publish it with authorization, then fetch on Windows and verify the same commit and content. Until this happens, cross-device synchronization is untested. Work from one device at a time; fetch before starting and publish approved commits before switching.
+
+**Exact next step:** verify this published documentation commit from the Mac using the steps above, then record the actual Mac setup and test results. After portability verification, resume the pending mobile Cookie investigation or the user's chosen review item; do not automatically release held draft work.
+
+---
+
+## Historical project memory
+
 Written at the end of Major Push 5 (Nov 12, 2026) so any assistant (ChatGPT, Codex, or Claude) can pick up the project with nothing missing. This file is the long-form memory; `AGENTS.md` is the short version coding agents read automatically.
 
 **Contents**

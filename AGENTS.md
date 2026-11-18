@@ -12,6 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 **Full history, open work, and how we work: [docs/HANDOFF.md](docs/HANDOFF.md).** This section is the short version.
 
+At session startup, read the current cross-device checkpoint at the top of docs/HANDOFF.md before the historical sections, then inspect the actual branch, HEAD, working tree, and remote state. Do not assume another device or chat has synchronized. Preserve existing changes. Maintain that checkpoint when meaningful work changes and before ending a session: record decisions, remaining work, verification (with date and revision), blockers, and one exact next step. Keep credentials and machine-specific setup out of Git. Review the diff and obtain the user's approval before pushing a portability handoff; never merge to main without current authorization.
+
 auhbon.com is Auhbon Amiri's portfolio for his software engineering job search: Next.js 16, TypeScript, Tailwind 4, hosted on Vercel (DNS at Spaceship). Copy comes from src/content/profile.ts and must match his master CV (Google Drive, "Auhbon Amiri – CV, private master").
 
 - **Two layers.** Boring mode (the default) is a clean professional portfolio. Fun mode adds the "Bells & whistles" playground: effects, themes, secrets with milestone celebrations, mini games, Wild & Wondrous modes, toys, and extras. State lives in src/lib/fun.ts; unlock rules in src/lib/unlocks.ts (thresholds on a 100-secret scale, scaled down to the live secret count). Secrets only exist in Fun mode.
