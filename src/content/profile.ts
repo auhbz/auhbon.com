@@ -57,13 +57,11 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/auhbon" },
   ] satisfies Link[],
   /**
-   * Downloadable PDFs, served from /public. These are the employer-ready
-   * copies of the master CV and About Me; the website CV leaves out the phone
-   * number. Replace the files to update them.
+   * Downloadable PDFs, served from /public. The employer-ready CV omits the
+   * phone number. Replace the file to update it.
    */
   documents: [
     { label: "CV (PDF)", href: "/auhbon-amiri-cv.pdf" },
-    { label: "About me (PDF)", href: "/auhbon-amiri-about-me.pdf" },
   ] satisfies Link[],
 };
 
