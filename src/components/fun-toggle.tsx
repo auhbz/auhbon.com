@@ -3,7 +3,6 @@
 import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
 import { DEFAULT_FUN, getFun, isFunMode, setMode, subscribeFun } from "@/lib/fun";
 import { burst, sound, toast } from "@/lib/fx";
-import { GoblinGuide } from "@/components/goblin";
 import { HERO_WAVE_EVENT } from "@/components/easter-eggs";
 
 const noSubscribe = () => () => {};
@@ -96,7 +95,6 @@ export function FunToggle() {
           Fun
         </button>
       </div>
-      <GoblinGuide />
     </span>
   );
 }

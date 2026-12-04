@@ -96,7 +96,7 @@ export const REVIEW: ReviewTier[] = [
         effort: "30 min",
         summary: "Everything new in MP5 is on the preview site, not the public one. Click through it in Boring and in Fun.",
         details: [
-          "Boring is the default now: does it read as a clean, professional portfolio? The goblin should point at the toggle.",
+          "Boring is the default: check the clean portfolio and the Boring / Fun toggle. The pointing goblin guide has been removed.",
           "Switch to Fun: burst, the Bells & whistles button and secrets chip arrive. Switching back never loses secrets or scores.",
           "Locks: most effects and themes start locked and open within about 7 secrets. Mini games open one at a time (3, 5, and 8 secrets today).",
           "Cheats: type 137 on the numpad. 'Unlock everything', 'Unlock all secrets', and a switch for every unlockable.",

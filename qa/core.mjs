@@ -34,8 +34,7 @@ let a = await attrs(page);
 check(!a.mode && !a.fun && !a.look && !a.fxButtons, `boring default: no fun attributes (${JSON.stringify(a)})`);
 check((await page.getByRole("radio", { name: "Boring" }).getAttribute("aria-checked")) === "true", "toggle: Boring is checked");
 check((await page.locator(".bells-button").count()) === 0 && (await page.locator("[data-secrets-chip]").count()) === 0, "boring: no Bells & whistles button, no secrets chip");
-check(await page.locator("[data-goblin-guide]").isVisible(), "boring: the goblin guide points at the toggle");
-check(/Click Fun/.test(await page.locator("[data-goblin-guide]").innerText()), "goblin says to click Fun");
+check((await page.locator("[data-goblin-guide]").count()) === 0, "boring: no pointing goblin guide");
 await page.keyboard.type("hire");
 await page.locator("#hero-name").click({ clickCount: 1 });
 for (let i = 0; i < 4; i++) await page.locator("#hero-name").click();
@@ -65,7 +64,7 @@ await page.waitForTimeout(2800);
 check(/^Unlocked: .*Bubbles i-dots.*Terminal theme/.test(await toastText(page)), `first secret unlocks: toast (${await toastText(page)})`);
 await page.waitForTimeout(1200);
 check(await page.locator(".bells-button").isVisible() && await page.locator("[data-secrets-chip]").isVisible(), "fun: Bells & whistles and the chip are here");
-check(!(await page.locator("[data-goblin-guide]").isVisible()), "fun: the goblin guide has left");
+check(!(await page.locator("[data-goblin-guide]").isVisible()), "fun: no pointing goblin guide");
 
 // --- Locks in the panel -------------------------------------------------------
 await page.locator(".bells-button").click();

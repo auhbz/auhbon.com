@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { advanceHide, DEFAULT_FUN, funActive, getFun, HIDE_SPOTS, isFunMode, subscribeFun } from "@/lib/fun";
+import { useSyncExternalStore } from "react";
+import { advanceHide, DEFAULT_FUN, funActive, getFun, HIDE_SPOTS, subscribeFun } from "@/lib/fun";
 import { burst, sound, toast } from "@/lib/fx";
 import { reveal } from "@/components/easter-eggs";
 
@@ -9,23 +9,9 @@ const noSubscribe = () => () => {};
 const useMounted = () => useSyncExternalStore(noSubscribe, () => true, () => false);
 
 /** The same goblin who fetches slingshot rocks, drawn as SVG. */
-function GoblinArt({ pointing = false, className = "" }: { pointing?: boolean; className?: string }) {
+function GoblinArt({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      {pointing ? (
-        // Two arms; CSS shows the one that points at the button for this screen width:
-        // straight left on wide screens, up and to the left on narrow ones.
-        <>
-          <g className="goblin-arm-left">
-            <path d="M24 42 L3 36" stroke="var(--gob-arm, #4d8f2c)" strokeWidth="5" strokeLinecap="round" />
-            <circle cx="3" cy="36" r="3.6" fill="var(--gob-skin, #6cb447)" />
-          </g>
-          <g className="goblin-arm-up">
-            <path d="M24 40 L9 10" stroke="var(--gob-arm, #4d8f2c)" strokeWidth="5" strokeLinecap="round" />
-            <circle cx="9" cy="10" r="3.6" fill="var(--gob-skin, #6cb447)" />
-          </g>
-        </>
-      ) : null}
       {/* Body: a little brown tunic. */}
       <ellipse cx="32" cy="50" rx="11" ry="10" fill="var(--gob-tunic, #7a4a22)" />
       {/* Ears. */}
@@ -40,39 +26,6 @@ function GoblinArt({ pointing = false, className = "" }: { pointing?: boolean; c
       <path d="M25 34 Q32 40 39 34" fill="none" stroke="var(--gob-dark, #1d3a0e)" strokeWidth="1.8" strokeLinecap="round" />
       <path d="M29 35.6 L30 38 L31 36.2 M33 36.2 L34 38 L35 35.6" fill="var(--gob-teeth, #fff)" stroke="var(--gob-teeth, #fff)" strokeWidth="0.8" />
     </svg>
-  );
-}
-
-/**
- * Until a visitor first switches to Fun, a goblin stands right of the Boring /
- * Fun toggle (or under it, on narrower screens) pointing at it. Switching to
- * Fun sends him running off to hide (his hide-and-seek happens in Fun mode).
- * Decorative: the toggle itself already has its name.
- */
-export function GoblinGuide() {
-  const mounted = useMounted();
-  const fun = useSyncExternalStore(subscribeFun, getFun, () => DEFAULT_FUN);
-  // Only visitors who haven't tried Fun yet see him (and then see him leave).
-  const [wasSeen] = useState(() => typeof window !== "undefined" && getFun().funSeen);
-  const [gone, setGone] = useState(false);
-  if (!mounted || wasSeen || gone) return null;
-
-  return (
-    <div
-      aria-hidden="true"
-      data-goblin-guide
-      className={`goblin-guide${isFunMode(fun) || fun.funSeen ? " is-leaving" : ""}`}
-      onAnimationEnd={(e) => {
-        if (e.animationName === "goblin-run") setGone(true);
-      }}
-    >
-      <GoblinArt pointing className="goblin-guide-art" />
-      {/* Phones and tablets get the touch word (CSS picks by pointer type, so nothing re-renders). */}
-      <span className="goblin-bubble">
-        <span className="goblin-say-click">Click Fun!!!!</span>
-        <span className="goblin-say-tap">Tap Fun!!!!</span>
-      </span>
-    </div>
   );
 }
 

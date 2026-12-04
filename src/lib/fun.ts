@@ -268,7 +268,7 @@ export type Effect = { on: boolean; variant: string; hover?: boolean };
 export type FunState = {
   /** Fun or Boring. Boring hides every fun feature and secret, whatever the settings below say. */
   mode: SiteMode;
-  /** Has the visitor ever switched to Fun? Until then, the goblin points at the toggle. */
+  /** Has the visitor ever switched to Fun? Used for first-visit effects and hide-and-seek. */
   funSeen: boolean;
   on: boolean;
   effects: Record<Category, Effect>;
@@ -278,7 +278,7 @@ export type FunState = {
   peeked: string[];
   /** Locked secrets whose one-word hint the visitor asked for (after revealing the icon). */
   hinted: string[];
-  /** Has the visitor ever opened Bells & whistles? (Kept for older saves; the goblin now goes by funSeen.) */
+  /** Has the visitor ever opened Bells & whistles? Kept for older saves. */
   welcomed: boolean;
   /** Which hiding place the goblin is in (HIDE_SPOTS once he's been found everywhere). */
   hideSpot: number;
