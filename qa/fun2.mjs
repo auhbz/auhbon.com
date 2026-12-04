@@ -43,7 +43,7 @@ check(a.theme === "dark" && !a.fun && !a.look, `default: dark, no fun (${JSON.st
 const bell = page.getByRole("button", { name: "Bells and whistles" });
 check(await bell.isVisible(), "bells & whistles button present");
 check(await page.getByRole("button", { name: /^Secrets: 0 of \d+ found/ }).isVisible(), "secrets chip shows in Fun mode from the first visit");
-// MP5: the guide goblin now points at the Boring / Fun toggle (see qa/core.mjs).
+// The Boring / Fun toggle is covered in qa/core.mjs.
 const orbit = await bell.evaluate((el) => getComputedStyle(el, "::after").animationName);
 check(orbit === "orbit", `orbiting light animates (${orbit})`);
 await page.screenshot({ path: `${out}/header.png`, clip: { x: 700, y: 0, width: 580, height: 64 } });
@@ -423,29 +423,14 @@ await choose("Cursor trail", "Cursed");
   check(errors.length === 0, `hamsters: no errors ${errors.join(" | ")}`);
 }
 
-// --- Guide goblin restyle (p4) ---------------------------------------------------------------
+// --- First-time desktop visitors have a plain mode toggle ----------------------
 {
-  // MP5: a first-time visitor is in Boring mode, and the guide points at the Boring / Fun toggle.
   const gctx = await browser.plainContext({ viewport: { width: 1280, height: 900 } });
   await setLocalHour(gctx);
   const gp = await gctx.newPage();
   await gp.goto(url, { waitUntil: "networkidle" });
-  const g = gp.locator("[data-goblin-guide]");
-  const art = await gp.locator(".goblin-guide-art").boundingBox();
-  const badge = await gp.locator("[data-fun-toggle]").boundingBox();
-  check(art.width <= 44 && art.x - (badge.x + badge.width) < 4, `goblin guide: smaller and tucked against the toggle (${Math.round(art.width)}px, gap ${Math.round(art.x - badge.x - badge.width)}px)`);
-  const look = await gp.evaluate(() => {
-    const bubble = getComputedStyle(document.querySelector(".goblin-bubble"));
-    const probe = document.createElement("div");
-    probe.style.background = "var(--surface)";
-    document.body.append(probe);
-    const surface = getComputedStyle(probe).backgroundColor;
-    probe.remove();
-    return { bg: bubble.backgroundColor, surface, skin: getComputedStyle(document.querySelector(".goblin-guide-art circle")).fill };
-  });
-  check(look.bg === look.surface && look.skin !== "rgb(108, 180, 71)", `goblin guide: drawn in the site's tokens, not neon (${JSON.stringify(look)})`);
-  check(/Click Fun!!!!/.test(await g.innerText()) && !/Tap Fun/.test(await g.innerText()), "goblin guide: says Click on desktop");
-  await gp.screenshot({ path: `${out}/guide-1280.png`, clip: { x: 780, y: 0, width: 500, height: 130 } });
+  check((await gp.locator("[data-goblin-guide]").count()) === 0, "desktop: no pointing goblin guide");
+  check(await gp.getByRole("radiogroup", { name: "Site mode" }).isVisible(), "desktop: Boring / Fun toggle remains visible");
   await gctx.close();
 }
 

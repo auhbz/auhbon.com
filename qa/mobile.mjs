@@ -77,7 +77,7 @@ const vibrateSpy = () => {
   const nav = await page.getByRole("navigation", { name: "Sections" }).boundingBox();
   check(nav.y >= boxes[0].y + boxes[0].height - 1, "section links sit on their own row below the buttons");
   check(!(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)), "no horizontal page scroll");
-  // MP5: the guide goblin now points at the Boring / Fun toggle (see qa/core.mjs).
+  // The Boring / Fun toggle is covered in qa/core.mjs.
   await page.screenshot({ path: `${out}/m-header.png`, clip: { x: 0, y: 0, width: 375, height: 150 } });
   check(errors.length === 0, `header: no errors ${errors.join(" | ")}`);
   await ctx.close();
@@ -564,15 +564,15 @@ const vibrateSpy = () => {
   await ctx.close();
 }
 
-// ------------------------------------------------------------ Car trail, hamsters and the guide on a phone (p4)
+// ------------------------------------------------------------ Car trail, hamsters and the mode toggle on a phone (p4)
 {
   {
-    // MP5: a first-time (Boring) visitor sees the guide at the Boring / Fun toggle.
+    // First-time visitors have a plain Boring / Fun toggle.
     const fresh = await browser.plainContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
     const fp = await fresh.newPage();
     await fp.goto(url, { waitUntil: "networkidle" });
-    const said = await fp.locator("[data-goblin-guide]").innerText();
-    check(/Tap Fun!!!!/.test(said) && !/Click Fun/.test(said), "goblin guide says Tap Fun!!!! on a touch screen");
+    check((await fp.locator("[data-goblin-guide]").count()) === 0, "phone: no pointing goblin guide");
+    check(await fp.getByRole("radiogroup", { name: "Site mode" }).isVisible(), "phone: Boring / Fun toggle remains visible");
     await fresh.close();
   }
   const { ctx, page, errors, touch } = await newPhone();

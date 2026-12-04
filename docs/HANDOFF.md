@@ -1,5 +1,15 @@
 # auhbon.com: handoff and project memory
 
+## Latest task checkpoint — December 4, 2026
+
+- PR #189 merged the About Me PDF removal into `main` at `bccfc8da3c723ee35e15048951ea42de58bab343` (verified through GitHub). The user then requested removal of the goblin pointing at the Boring / Fun toggle.
+- Prepared branch `remove-toggle-goblin` from `0628c9884b92726cb2add6d124361ce1fde7a777`, which is an ancestor of that merge. Its additional changes remove the guide component, pointing-only SVG arms, guide CSS, speech bubble, and pulse/exit animations. The mode toggle, saved state, hide-and-seek goblins, slingshot goblin, and secrets remain intact. Updated the review note and existing core, fun2, and mobile expectations.
+- Verification on December 4: `npm run check` passed (ESLint, route generation and TypeScript, contrast, and emoji validation). `node --check` passed for qa/core.mjs, qa/fun2.mjs, and qa/mobile.mjs; `git diff --check` passed. Build and Playwright suites remain unverified because this session denies local server binding and Chromium startup, as established in the earlier Mac session. GitHub CI and Vercel validation are pending publication.
+- Publication: local GitHub DNS and connected GitHub write access were blocked earlier in this conversation. The user successfully pushed the previous isolated branch from normal Terminal; use that route for this branch too. Do not merge held work from `next` into main.
+- Exact next step: push `remove-toggle-goblin` from normal Terminal, create its PR targeting `main`, inspect CI and Vercel results, merge with the user's authorization, and verify the live toggle without a guide on desktop and mobile. This small maintenance task does not change the MP roadmap, secret inventory, or release version.
+
+---
+
 Written at the end of Major Push 5 (Nov 12, 2026) so any assistant (ChatGPT, Codex, or Claude) can pick up the project with nothing missing. This file is the long-form memory; `AGENTS.md` is the short version coding agents read automatically.
 
 **Contents**
