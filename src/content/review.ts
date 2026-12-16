@@ -5,7 +5,7 @@
  */
 
 export const REVIEW_MP = "MP6";
-export const REVIEW_AS_OF = "2026-11-13";
+export const REVIEW_AS_OF = "2026-12-15";
 export const PREVIEW_URL = "https://preview.auhbon.com";
 
 export type ReviewKind = "review" | "decide" | "do";
@@ -37,6 +37,16 @@ export const REVIEW: ReviewTier[] = [
     title: "Now: MP6 release and preview",
     intro: "Quick or important. Work top to bottom; tick things off in your MP6 notes as you go.",
     items: [
+      {
+        id: "portfolio-portrait",
+        title: "New portfolio portrait",
+        kind: "review",
+        area: "Site",
+        effort: "2 min",
+        summary: "Check your supplied photo beside the homepage introduction on phone and desktop.",
+        details: ["The portrait keeps its full proportions, uses a compact WebP asset, and appears in both Boring and Fun modes."],
+        links: [{ label: "Homepage", href: p("/") }],
+      },
       {
         id: "mp6-release",
         title: "MP6 selective release",
