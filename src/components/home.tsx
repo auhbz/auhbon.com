@@ -1,4 +1,5 @@
 import { PageSlotAnchor } from "@/components/page-slot";
+import Image from "next/image";
 import { Suspense, type ReactNode } from "react";
 import { education, experience, profile, projectFilters, projects, skills, type Role } from "@/content/profile";
 import { GitHubRepos, GitHubReposSkeleton } from "@/components/github-repos";
@@ -94,11 +95,21 @@ export function Home({ heroExtra }: { heroExtra?: ReactNode }) {
         {/* Intro on the left; on the right, the ways to reach me as a 1-2-2 block:
             contact alone on top, profiles below it, downloads at the bottom. */}
         <div className="hero-rest mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-14">
-          <div className="max-w-[38rem]">
-            <p className="font-display text-xl font-medium tracking-tight sm:text-2xl">
-              {profile.role} in {profile.location}
-            </p>
-            <p className="mt-4 text-pretty text-muted">{profile.intro}</p>
+          <div className="flex max-w-[38rem] flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <Image
+              src="/images/auhbon-amiri.webp"
+              alt="Auhbon Amiri"
+              width={768}
+              height={1024}
+              sizes="(min-width: 640px) 144px, 120px"
+              className="h-auto w-[120px] shrink-0 rounded-2xl border border-line sm:w-36"
+            />
+            <div className="min-w-0">
+              <p className="font-display text-xl font-medium tracking-tight sm:text-2xl">
+                {profile.role} in {profile.location}
+              </p>
+              <p className="mt-4 text-pretty text-muted">{profile.intro}</p>
+            </div>
           </div>
           <ul className="grid w-full max-w-[22rem] grid-cols-2 gap-3" aria-label="Profiles">
             {profile.email ? (
