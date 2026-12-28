@@ -81,6 +81,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "Spotify Toolbox",
+    summary:
+      "I wanted to know which songs turn up across the most playlists I own. Spotify Toolbox counts each song once per playlist, ranks the results, and lets me save my picks to a private Spotify playlist.",
+    role: "When Spotify paused a save at 200 of 231 tracks, I built a recovery check that compares the saved tracks in order before adding the rest. I also cached playlist data in IndexedDB so repeat scans can skip unchanged playlists.",
+    stack: ["JavaScript", "Node.js", "Spotify Web API", "IndexedDB"],
+    status: "Shipped",
+    featured: true,
+  },
+  {
     name: "Power Panic",
     summary: "A frantic real-time co-op browser game where players have to talk to each other to survive.",
     role: "Team entry for the Hack the Midlands 2020 game jam. We went from a blank page to a complete, playable game before the deadline, and it's still playable online today.",
